@@ -18,6 +18,7 @@ runs:
       with:
         persist-credentials: true
         fetch-depth: 0
+        ref: ${{ github.ref }}
         token: ${{ inputs.github_token }}
     # Instead of calling shipit, manually call each command
     # This lets us control the tag names and avoids the plugins flow.
@@ -36,7 +37,7 @@ runs:
           ## Update package.json version
           npm version $VERSION -m "Bump version to: %s [skip ci]"
           ## Create GitHub Release
-          git push --follow-tags --set-upstream origin main
+          git push --atomic --follow-tags --set-upstream origin main
           auto release
         fi
     # When this job ends, subsequent jobs will NOT have the updated version
